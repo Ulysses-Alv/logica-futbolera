@@ -1,0 +1,111 @@
+/* Sliders personalizados */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: #334155;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #38bdf8;
+    border: 2px solid #0f172a;
+    margin-top: -6px;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: #7dd3fc;
+}
+input[type="range"].slider-negative::-webkit-slider-thumb {
+    background: #f43f5e;
+    box-shadow: 0 0 8px rgba(244, 63, 94, 0.5);
+}
+
+/* Estilos del Paper Académico: Modo Claro (por defecto) y Modo Oscuro */
+.paper-sheet {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+}
+.paper-sheet .p-muted { color: #475569; }
+.paper-sheet .p-heading { color: #020617; border-color: #cbd5e1; }
+.paper-sheet .p-box { background-color: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+.paper-sheet .p-step { background-color: #ffffff; border-color: #e2e8f0; color: #1e293b; }
+.paper-sheet .p-svg-bg { fill: #ffffff; }
+.paper-sheet .p-svg-grid { stroke: #cbd5e1; }
+.paper-sheet .p-svg-text { fill: #334155; }
+
+.paper-sheet.paper-dark {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border-color: #1e293b;
+}
+.paper-sheet.paper-dark .p-muted { color: #94a3b8; }
+.paper-sheet.paper-dark .p-heading { color: #f8fafc; border-color: #334155; }
+.paper-sheet.paper-dark .p-box { background-color: #020617; border-color: #1e293b; color: #e2e8f0; }
+.paper-sheet.paper-dark .p-step { background-color: #0f172a; border-color: #1e293b; color: #cbd5e1; }
+.paper-sheet.paper-dark .p-svg-bg { fill: #020617; }
+.paper-sheet.paper-dark .p-svg-grid { stroke: #1e293b; }
+.paper-sheet.paper-dark .p-svg-text { fill: #94a3b8; }
+
+/* Reglas de Impresión / Exportación a PDF estilo LaTeX */
+@media print {
+    @page {
+        size: A4;
+        margin: 1.8cm;
+    }
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Merriweather', Georgia, serif !important;
+        font-size: 10.5pt !important;
+        line-height: 1.55 !important;
+    }
+    .no-print, #sticky-nav, #tab-simulador, footer {
+        display: none !important;
+    }
+    #tab-paper {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+    .paper-sheet, .paper-sheet.paper-dark {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+    .paper-sheet .p-muted, .paper-sheet .p-heading {
+        color: #000000 !important;
+        border-color: #94a3b8 !important;
+    }
+    .paper-sheet .p-box, .paper-sheet .p-step {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .proof-step.hidden, .refutation-body.hidden {
+        display: block !important;
+    }
+    .proof-controls, .refutation-hint {
+        display: none !important;
+    }
+    .paper-sheet .p-svg-bg { fill: #ffffff !important; }
+    .paper-sheet .p-svg-grid { stroke: #94a3b8 !important; }
+    .paper-sheet .p-svg-text { fill: #000000 !important; }
+}
