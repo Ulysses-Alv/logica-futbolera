@@ -397,7 +397,7 @@ document.getElementById('paper-sheet').innerHTML = String.raw`
                             <div class="refutation-body hidden pt-2 border-t border-slate-300 dark:border-slate-700 text-xs sm:text-sm p-muted space-y-2">
                                 <p><strong>Objeción:</strong> Afirmar que $\text{CARP}$ estuvo más tiempo arriba en el historial, lideró más años en títulos y dominó casi todas las décadas.</p>
                                 <ul class="list-disc pl-5 space-y-1">
-                                    <li><strong>Auditoría empírica:</strong> La premisa del historial es falsa: $\text{CABJ}$ lideró ~75 años contra 36 de $\text{CARP}$ y hoy lidera el total oficial $77$ a $72$.</li>
+                                    <li><strong>Auditoría empírica:</strong> La premisa del historial es falsa: $\text{CABJ}$ lideró ~75 años contra 36 de $\text{CARP}$ y hoy lidera el total oficial $77$ a $73$.</li>
                                     <li><strong>Estado Transitorio:</strong> En procesos acumulativos $F(t)$, la jerarquía se evalúa en $t_{\text{actual}}$, no en fotos parciales intermedias.</li>
                                     <li><strong>Gerrymandering Temporal:</strong> Discretizar en bloques de 10 años oculta la integral acumulada y la jerarquía (ganar los 2000 con 4 Libertadores y 2 Intercontinentales supera décadas locales ajustadas).</li>
                                 </ul>
@@ -414,7 +414,7 @@ document.getElementById('paper-sheet').innerHTML = String.raw`
                                 <p><strong>Dato:</strong> River lidera en venta récord de inferiores (Franco Mastantuono ~60M totales / 45M cláusula; Enzo Fernández y Saviola 28M vs. Fernando Gago 27,8M y Aaron Anselmino 21M) y en aporte histórico de jugadores formados a planteles mundialistas de la Selección.</p>
                                 <ul class="list-disc pl-5 space-y-1">
                                     <li><strong>Principio de Parsimonia (Axioma A9) y Error de Variable Objetivo:</strong> Un club grande no es un fondo de inversión ni una academia exportadora; su función objetivo es maximizar títulos $S(x)$, no el margen de reventa (bajo ese criterio, Ajax, Benfica o Argentinos Juniors superarían al Real Madrid o Bayern Múnich).</li>
-                                    <li><strong>Variable instrumental (<em>input</em>) vs. resultado final (<em>output</em>):</strong> Transformar menores ingresos por ventas en más títulos totales ($77$ vs $72$), más Libertadores ($6$ vs $4$) y más Mundiales ($3$ vs $1$) demuestra mayor eficiencia institucional.</li>
+                                    <li><strong>Variable instrumental (<em>input</em>) vs. resultado final (<em>output</em>):</strong> Transformar menores ingresos por ventas en más títulos totales ($77$ vs $73$), más Libertadores ($6$ vs $4$) y más Mundiales ($3$ vs $1$) demuestra mayor eficiencia institucional.</li>
                                 </ul>
                             </div>
                         </div>
@@ -460,7 +460,7 @@ document.getElementById('paper-sheet').innerHTML = String.raw`
                         <div class="p-step border rounded-xl p-3">
                             <div class="text-xs font-mono uppercase text-riverRed font-bold">CARP (River Plate)</div>
                             <div id="paper-live-river" class="text-2xl font-extrabold font-mono mt-1">0 pts</div>
-                            <div class="text-xs font-mono p-muted mt-1">Títulos: <strong id="paper-titles-river">72</strong></div>
+                            <div class="text-xs font-mono p-muted mt-1">Títulos: <strong id="paper-titles-river">73</strong></div>
                         </div>
                     </div>
                 </section>

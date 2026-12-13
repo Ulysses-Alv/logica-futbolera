@@ -1,6 +1,6 @@
 /**
  * Configuración de las 10 variables del modelo.
- * Bloque A (isTitle: true) suma exactamente 77 (CABJ) vs 72 (CARP).
+ * Bloque A (isTitle: true) suma exactamente 77 (CABJ) vs 73 (CARP).
  * Bloque B (isTitle: false) aporta al puntaje pero no al contador de títulos.
  */
 const BASE_VARIABLES = [
@@ -8,7 +8,7 @@ const BASE_VARIABLES = [
     { id: 'intercontinental', name: 'Intercontinental / Mundial', isTitle: true, boca: 3, river: 1, min: 0, max: 50, step: 1, weight: 25 },
     { id: 'libertadores', name: 'Copa Libertadores', isTitle: true, boca: 6, river: 4, min: 0, max: 40, step: 1, weight: 15 },
     { id: 'otrasInt', name: 'Otras Int. (CONMEBOL + AFA/AUF)', isTitle: true, boca: 14, river: 13, min: 0, max: 20, step: 0.5, weight: 5 },
-    { id: 'ligaProf', name: 'Ligas Profesionales', isTitle: true, boca: 30, river: 37, min: 0, max: 15, step: 0.5, weight: 3 },
+    { id: 'ligaProf', name: 'Ligas Profesionales', isTitle: true, boca: 30, river: 38, min: 0, max: 15, step: 0.5, weight: 3 },
     { id: 'ligaAmateur', name: 'Ligas Amateurs', isTitle: true, boca: 6, river: 1, min: 0, max: 15, step: 0.5, weight: 3 },
     { id: 'copaNac', name: 'Copas Nacionales', isTitle: true, boca: 18, river: 16, min: 0, max: 10, step: 0.5, weight: 1.5 },
     // Bloque B — Métricas Estructurales y Penalizaciones
