@@ -9,6 +9,7 @@ Interactive weight simulator and academic paper formalizing football greatness c
 - `index.html` — Main markup, CDN dependencies (Tailwind CSS, Google Fonts, KaTeX), and script loading order.
 - `css/styles.css` — Custom range slider styles, light/dark paper reading themes, and `@media print` rules.
 - `js/tailwind.config.js` — Tailwind theme configuration (fonts and club colors).
+- `js/paper-content.js` — Academic paper content (KaTeX), injected into `#paper-sheet`.
 - `js/data.js` — Base variables (`BASE_VARIABLES`) and presets (`PRESETS`).
 - `js/utils.js` — KaTeX rendering and number formatting helpers.
 - `js/simulator.js` — Simulator state, controls, score calculation, logic audit, gap calculator, and breakdown chart.
