@@ -1,24 +1,64 @@
-let allProofsExpanded = false;
+let activeTab = 'simulador';
 
-/** Cambiar entre pestañas */
+/** Cambiar entre pestañas con semántica WAI-ARIA completa */
 function switchTab(tabName) {
+    activeTab = tabName === 'paper' ? 'paper' : 'simulador';
+
+    const colEl = document.getElementById('app-column');
     const simEl = document.getElementById('tab-simulador');
     const paperEl = document.getElementById('tab-paper');
     const btnSim = document.getElementById('btn-tab-simulador');
     const btnPaper = document.getElementById('btn-tab-paper');
+    const miniBar = document.getElementById('mini-scoreboard');
 
-    if (tabName === 'simulador') {
-        simEl.classList.remove('hidden');
-        paperEl.classList.add('hidden');
-        btnSim.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-sky-500/20 border-sky-500/60 text-sky-300';
-        btnPaper.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
-    } else {
-        simEl.classList.add('hidden');
-        paperEl.classList.remove('hidden');
-        btnPaper.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-sky-500/20 border-sky-500/60 text-sky-300';
-        btnSim.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800';
+    const isPaper = activeTab === 'paper';
+
+    simEl.classList.toggle('hidden', isPaper);
+    paperEl.classList.toggle('hidden', !isPaper);
+    if (colEl) colEl.classList.toggle('paper-active', isPaper);
+
+    btnSim.classList.toggle('is-active', !isPaper);
+    btnSim.setAttribute('aria-selected', !isPaper ? 'true' : 'false');
+    btnSim.setAttribute('tabindex', !isPaper ? '0' : '-1');
+
+    btnPaper.classList.toggle('is-active', isPaper);
+    btnPaper.setAttribute('aria-selected', isPaper ? 'true' : 'false');
+    btnPaper.setAttribute('tabindex', isPaper ? '0' : '-1');
+
+    if (isPaper) {
+        if (miniBar) {
+            miniBar.classList.remove('is-visible');
+            miniBar.setAttribute('aria-hidden', 'true');
+        }
         renderKaTeX(document.getElementById('paper-sheet'));
     }
+}
+
+/** Actualiza contador, estado disabled y label de un bloque de demostración */
+function syncProofBoxUI(proofBox) {
+    const steps = Array.from(proofBox.querySelectorAll('.proof-step'));
+    const visibleCount = steps.filter(s => !s.classList.contains('hidden')).length;
+    const allOpen = visibleCount === steps.length;
+
+    const counter = proofBox.querySelector('.proof-counter');
+    const btnNext = proofBox.querySelector('.proof-next');
+    const btnAll = proofBox.querySelector('.proof-all');
+
+    if (counter) counter.textContent = `Paso ${visibleCount} / ${steps.length}`;
+    if (btnNext) btnNext.disabled = allOpen;
+    if (btnAll) btnAll.textContent = allOpen ? 'Colapsar' : 'Ver completa';
+}
+
+function syncGlobalProofButton() {
+    const btnToggleAll = document.getElementById('btn-toggle-all-proofs');
+    if (!btnToggleAll) return;
+
+    const allSteps = Array.from(document.querySelectorAll('[data-proof] .proof-step'));
+    const anyHidden = allSteps.some(s => s.classList.contains('hidden'));
+    const allExpanded = !anyHidden;
+
+    btnToggleAll.setAttribute('aria-pressed', allExpanded ? 'true' : 'false');
+    btnToggleAll.textContent = allExpanded ? 'Colapsar demostraciones' : 'Expandir demostraciones';
 }
 
 /** Inicialización de eventos del Paper Académico */
@@ -29,64 +69,85 @@ function initPaperInteractions() {
         const btnNext = proofBox.querySelector('.proof-next');
         const btnAll = proofBox.querySelector('.proof-all');
 
+        syncProofBoxUI(proofBox);
+
         if (btnNext) {
             btnNext.addEventListener('click', () => {
                 const nextHidden = steps.find(s => s.classList.contains('hidden'));
                 if (nextHidden) {
                     nextHidden.classList.remove('hidden');
                     renderKaTeX(nextHidden);
+                    syncProofBoxUI(proofBox);
+                    syncGlobalProofButton();
                 }
             });
         }
+
         if (btnAll) {
             btnAll.addEventListener('click', () => {
-                steps.forEach(s => s.classList.remove('hidden'));
-                renderKaTeX(proofBox);
+                const anyHidden = steps.some(s => s.classList.contains('hidden'));
+                steps.forEach((s, i) => {
+                    if (anyHidden) {
+                        s.classList.remove('hidden');
+                    } else if (i > 0) {
+                        s.classList.add('hidden');
+                    }
+                });
+                if (anyHidden) renderKaTeX(proofBox);
+                syncProofBoxUI(proofBox);
+                syncGlobalProofButton();
             });
         }
     });
 
+    syncGlobalProofButton();
+
     // Botón global Expandir / Colapsar todas las demostraciones
     const btnToggleAll = document.getElementById('btn-toggle-all-proofs');
     btnToggleAll.addEventListener('click', () => {
-        allProofsExpanded = !allProofsExpanded;
+        const anyHidden = Array.from(document.querySelectorAll('[data-proof] .proof-step'))
+            .some(s => s.classList.contains('hidden'));
+
         document.querySelectorAll('[data-proof]').forEach(proofBox => {
             const steps = Array.from(proofBox.querySelectorAll('.proof-step'));
             steps.forEach((s, i) => {
-                if (allProofsExpanded) {
+                if (anyHidden) {
                     s.classList.remove('hidden');
                 } else if (i > 0) {
                     s.classList.add('hidden');
                 }
             });
+            syncProofBoxUI(proofBox);
         });
-        btnToggleAll.textContent = allProofsExpanded
-            ? 'Colapsar demostraciones'
-            : 'Expandir todas las demostraciones';
-        if (allProofsExpanded) {
+
+        if (anyHidden) {
             renderKaTeX(document.getElementById('paper-sheet'));
         }
+        syncGlobalProofButton();
     });
 
-    // Tarjetas desplegables de refutación
-    document.querySelectorAll('.refutation-card').forEach(card => {
-        card.addEventListener('click', () => {
-            const body = card.querySelector('.refutation-body');
-            const hint = card.querySelector('.refutation-hint');
-            const isHidden = body.classList.contains('hidden');
-            body.classList.toggle('hidden');
-            hint.textContent = isHidden ? 'Ocultar ↑' : 'Expandir ↓';
-            if (isHidden) renderKaTeX(body);
+    // Acordeones accesibles de refutación (button + aria-expanded)
+    document.querySelectorAll('.refutation-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const targetId = trigger.getAttribute('aria-controls');
+            const body = targetId ? document.getElementById(targetId) : null;
+            const hint = trigger.querySelector('.refutation-hint');
+            if (!body) return;
+
+            const willOpen = body.classList.contains('hidden');
+            body.classList.toggle('hidden', !willOpen);
+            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (hint) hint.textContent = willOpen ? 'Ocultar ↑' : 'Expandir ↓';
+            if (willOpen) renderKaTeX(body);
         });
     });
 
-    // Toggle Modo Lectura Claro / Oscuro
-    const btnMode = document.getElementById('btn-toggle-paper-mode');
-    const sheet = document.getElementById('paper-sheet');
-    btnMode.addEventListener('click', () => {
-        const isDark = sheet.classList.toggle('paper-dark');
-        btnMode.textContent = isDark
-            ? 'Modo Lectura: Oscuro (Cambiar a Claro)'
-            : 'Modo Lectura: Claro (Cambiar a Oscuro)';
-    });
+    // Botón Volver al Simulador al pie del Paper
+    const btnBack = document.getElementById('btn-back-simulador');
+    if (btnBack) {
+        btnBack.addEventListener('click', () => {
+            switchTab('simulador');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 }

@@ -6,15 +6,14 @@ Interactive weight simulator and academic paper formalizing football greatness c
 
 ## Project Structure
 
-- `index.html` — Main markup, CDN dependencies (Tailwind CSS, Google Fonts, KaTeX), and script loading order.
-- `css/styles.css` — Custom range slider styles, light/dark paper reading themes, and `@media print` rules.
-- `js/tailwind.config.js` — Tailwind theme configuration (fonts and club colors).
+- `index.html` — Main semantic markup, Google Fonts, KaTeX CDN (`defer`), and script loading order (zero runtime CSS compilation).
+- `css/styles.css` — Design tokens, split Boca/River backdrop, vertical mobile-first layout, accessible range sliders (WebKit + Firefox), light/dark Paper reading themes, and `@media print` A4 rules.
 - `js/paper-content.js` — Academic paper content (KaTeX), injected into `#paper-sheet`.
 - `js/data.js` — Base variables (`BASE_VARIABLES`) and presets (`PRESETS`).
-- `js/utils.js` — KaTeX rendering and number formatting helpers.
-- `js/simulator.js` — Simulator state, controls, score calculation, logic audit, gap calculator, and breakdown chart.
-- `js/paper.js` — Academic paper tab switching, expandable proofs, refutations, and reading mode toggle.
-- `js/main.js` — Initialization on `DOMContentLoaded` and `load`.
+- `js/utils.js` — Deduplicated KaTeX rendering, fallback handling, and number formatting helpers.
+- `js/simulator.js` — Simulator state (`localStorage` persistence), controls, score calculation, Axiom A1 logic audit, gap calculator, breakdown chart, and Section 5 parameter sync.
+- `js/paper.js` — WAI-ARIA tab switching, proof step counters, accessible refutation accordions, and Paper reading mode toggle.
+- `js/main.js` — Initialization on `DOMContentLoaded` and `load`, `IntersectionObserver` mini-scoreboard, and non-destructive PDF print flow.
 
 ## Running Locally
 

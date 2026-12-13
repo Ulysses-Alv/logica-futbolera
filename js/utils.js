@@ -1,7 +1,10 @@
-/** Renderiza fórmulas matemáticas KaTeX en un nodo o en todo el paper */
-function renderKaTeX(targetEl) {
+/** Renderiza fórmulas matemáticas KaTeX en un nodo evitando re-escaneos */
+function renderKaTeX(targetEl, force) {
+    if (!targetEl) return;
+    if (!force && targetEl.dataset.katexDone === '1') return;
+
     try {
-        if (typeof renderMathInElement === 'function' && targetEl) {
+        if (typeof renderMathInElement === 'function') {
             renderMathInElement(targetEl, {
                 delimiters: [
                     { left: '$$', right: '$$', display: true },
@@ -9,9 +12,19 @@ function renderKaTeX(targetEl) {
                 ],
                 throwOnError: false
             });
+            targetEl.dataset.katexDone = '1';
         }
     } catch (err) {
         console.warn('Error al renderizar KaTeX:', err);
+    }
+}
+
+/** Reemplaza fórmulas sueltas si el CDN de KaTeX no llegó a cargar */
+function applyKaTeXFallbackIfUnavailable() {
+    if (typeof renderMathInElement === 'function') return;
+    const debreu = document.getElementById('debreu-formula');
+    if (debreu && debreu.textContent.includes('$')) {
+        debreu.textContent = 'S(x) = ∑ wᵢ vᵢ(x)';
     }
 }
 

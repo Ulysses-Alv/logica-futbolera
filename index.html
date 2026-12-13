@@ -1,270 +1,298 @@
 <!DOCTYPE html>
-<html lang="es-AR" class="dark">
+<html lang="es-AR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formalización Axiomática de la Grandeza Futbolística — Simulador &amp; Paper Académico (CABJ vs. CARP)</title>
+    <title>Lógica Futbolera — Formalización Axiomática (CABJ vs. CARP)</title>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Inter, JetBrains Mono y Merriweather -->
+    <!-- Google Fonts: Source Sans 3, JetBrains Mono y Merriweather -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- KaTeX CSS y JS vía jsDelivr -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-    <script src="js/tailwind.config.js"></script>
-
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-sky-500/30">
+<body data-audit-state="ok">
 
-    <!-- BARRA DE NAVEGACIÓN SUPERIOR FIJA -->
-    <nav id="sticky-nav" class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <!-- Título -->
-            <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-bocaGold shadow-[0_0_8px_#F3B229] shrink-0"></span>
-                <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white">
-                    Formalización Axiomática de la Grandeza (<span class="text-bocaGold">CABJ</span> vs. <span class="text-riverRed">CARP</span>)
-                </h1>
+    <!-- ALARMA GLOBAL DE SESGO / MODELO FORZADO -->
+    <div id="forced-alarm-banner" class="alarm-banner hidden no-print" role="status" aria-live="polite">
+        <div class="alarm-banner-inner">
+            <div class="alarm-banner-msg">
+                <span id="alarm-banner-tag" class="alarm-banner-tag">ALERTA</span>
+                <span id="alarm-banner-text">Sesgo detectado.</span>
             </div>
-
-            <!-- Pestañas y Botón PDF -->
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btn-tab-simulador" data-tab="simulador" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-sky-500/20 border-sky-500/60 text-sky-300">
-                    Simulador Interactivo
-                </button>
-                <button type="button" id="btn-tab-paper" data-tab="paper" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800">
-                    Paper Académico
-                </button>
-                <button type="button" id="btn-print-pdf" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition bg-emerald-600/20 hover:bg-emerald-600/30 border-emerald-500/50 text-emerald-300 flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                    Imprimir / Guardar PDF
-                </button>
-            </div>
+            <button type="button" id="btn-jump-audit" class="alarm-jump-btn">Ver auditoría ↓</button>
         </div>
-    </nav>
+    </div>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- MINI MARCADOR FIJO AL SCROLLEAR -->
+    <div id="mini-scoreboard" class="mini-scoreboard no-print" aria-hidden="true">
+        <div class="mini-scoreboard-inner">
+            <span class="mini-club-boca">CABJ <strong id="mini-score-boca">0</strong></span>
+            <span class="mini-center">
+                <span id="mini-delta">&Delta; 0</span>
+                <span id="mini-audit" class="mini-audit-pill is-ok">0 alertas</span>
+            </span>
+            <span class="mini-club-river"><strong id="mini-score-river">0</strong> CARP</span>
+        </div>
+    </div>
 
-        <!-- =================================================================== -->
-        <!-- PESTAÑA 1: SIMULADOR INTERACTIVO                                    -->
-        <!-- =================================================================== -->
-        <div id="tab-simulador" class="space-y-6">
+    <div id="app-column" class="app-column">
 
-            <!-- 1. MARCADOR EN VIVO -->
-            <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <!-- Tarjeta Boca -->
-                    <div class="bg-slate-950 border border-bocaBlue/70 rounded-2xl p-4 relative overflow-hidden">
-                        <div class="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-bocaBlue via-bocaGold to-bocaBlue"></div>
-                        <div class="flex items-center justify-between pl-2">
-                            <div>
-                                <span class="text-xs font-mono font-bold text-bocaGold uppercase tracking-wider">CABJ</span>
-                                <h2 class="text-lg font-bold text-white">Boca Juniors</h2>
-                                <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-bocaBlue/25 border border-bocaGold/40 text-xs font-mono text-bocaGold">
-                                    Títulos Oficiales: <strong id="titles-boca" class="text-white">77</strong>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <div id="score-boca" class="text-3xl sm:text-4xl font-extrabold font-mono text-bocaGold">0</div>
-                                <span class="text-xs font-mono text-slate-400">pts</span>
-                            </div>
-                        </div>
-                    </div>
+        <!-- HEADER SIN PUNTOS PARTIDARIOS NI GLOW -->
+        <header class="site-header no-print">
+            <div class="brand-block">
+                <h1 class="brand-title">Lógica Futbolera</h1>
+                <p class="brand-subtitle">
+                    <span class="brand-cabj">CABJ</span> vs. <span class="brand-carp">CARP</span> · Simulador axiomático de grandeza
+                </p>
+            </div>
 
-                    <!-- Centro: Veredicto y Brecha -->
-                    <div class="flex flex-col items-center justify-center text-center py-2 space-y-2">
-                        <span class="text-xs font-mono uppercase tracking-widest text-slate-400">Veredicto del Modelo</span>
-                        <div id="winner-badge" class="px-4 py-2 rounded-xl font-bold text-sm sm:text-base border shadow-md">
-                            Calculando...
-                        </div>
-                        <div class="text-xs font-mono text-slate-400">
-                            Diferencial: <span id="delta-value" class="text-white font-bold">&Delta; = 0</span> pts
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta River -->
-                    <div class="bg-slate-950 border border-riverRed/70 rounded-2xl p-4 relative overflow-hidden">
-                        <div class="absolute inset-y-0 right-0 w-1.5 bg-gradient-to-b from-riverRed via-riverWhite to-riverRed"></div>
-                        <div class="flex items-center justify-between pr-2">
-                            <div>
-                                <span class="text-xs font-mono font-bold text-riverRed uppercase tracking-wider">CARP</span>
-                                <h2 class="text-lg font-bold text-white">River Plate</h2>
-                                <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-riverRed/20 border border-riverRed/40 text-xs font-mono text-rose-200">
-                                    Títulos Oficiales: <strong id="titles-river" class="text-white">73</strong>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <div id="score-river" class="text-3xl sm:text-4xl font-extrabold font-mono text-riverWhite">0</div>
-                                <span class="text-xs font-mono text-slate-400">pts</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Barra de proporción animada -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between text-xs font-mono font-semibold">
-                        <span class="text-bocaGold">CABJ <span id="pct-boca">50%</span></span>
-                        <span class="text-slate-400">Proporción relativa de puntaje</span>
-                        <span class="text-riverRed"><span id="pct-river">50%</span> CARP</span>
-                    </div>
-                    <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden flex border border-slate-700/60">
-                        <div id="bar-boca" class="h-full bg-gradient-to-r from-bocaBlue to-bocaGold transition-all duration-300" style="width: 50%"></div>
-                        <div id="bar-river" class="h-full bg-gradient-to-r from-riverRed to-rose-400 transition-all duration-300" style="width: 50%"></div>
-                    </div>
-                </div>
-
-                <!-- Nota metodológica: Teorema de Debreu / Relajación Arquimediana -->
-                <div class="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] sm:text-xs text-slate-400 flex items-start gap-2">
-                    <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono font-bold shrink-0">Debreu</span>
-                    <span>
-                        <strong>Nota metodológica:</strong> Por el <em>Teorema de Debreu</em>, el orden lexicográfico estricto del modelo teórico (Teorema 4) no admite representación mediante una función de utilidad real continua. Este simulador opera como una <strong>relajación arquimediana</strong> ($S(x) = \sum w_i v_i(x)$) destinada exclusivamente al análisis de sensibilidad.
-                    </span>
-                </div>
-
-                <!-- 2. PRESETS DE SENSIBILIDAD Y RESET -->
-                <div class="pt-3 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1">Presets:</span>
-                        <button type="button" data-preset="A" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition bg-sky-500/20 border-sky-500/60 text-sky-300">
-                            Escenario A: Jerárquico Estándar
-                        </button>
-                        <button type="button" data-preset="B" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700">
-                            Escenario B: Localista (Pro-Liga)
-                        </button>
-                        <button type="button" data-preset="C" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700">
-                            Escenario C: Modo Madrid (Forzado)
-                        </button>
-                    </div>
-                    <button type="button" id="btn-reset-base" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start lg:self-auto">
-                        Restablecer valores base (77 vs 73)
+            <nav class="nav-bar" aria-label="Navegación principal">
+                <div class="tablist" role="tablist" aria-label="Vistas del modelo">
+                    <button
+                        type="button"
+                        id="btn-tab-simulador"
+                        class="tab-btn is-active"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="tab-simulador"
+                        tabindex="0"
+                    >
+                        Simulador
+                    </button>
+                    <button
+                        type="button"
+                        id="btn-tab-paper"
+                        class="tab-btn"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="tab-paper"
+                        tabindex="-1"
+                    >
+                        Paper
                     </button>
                 </div>
-            </section>
 
-            <!-- GRID PRINCIPAL: SLIDERS (7 cols) + ANALÍTICA (5 cols) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <button
+                    type="button"
+                    id="btn-print-pdf"
+                    class="btn-pdf"
+                    aria-label="Imprimir o guardar Paper en PDF"
+                >
+                    <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>PDF</span>
+                </button>
+            </nav>
+        </header>
 
-                <!-- 3. CONTROLES EDITABLES (BLOQUE A + BLOQUE B) -->
-                <section class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6">
-                    <!-- BLOQUE A: TÍTULOS OFICIALES -->
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                            <div>
-                                <h3 class="text-base font-bold text-white">Bloque A — Títulos Oficiales</h3>
-                                <p class="text-xs text-slate-400">Suman al contador oficial de títulos (77 vs 73) y al puntaje.</p>
+        <main>
+
+            <!-- =================================================================== -->
+            <!-- PESTAÑA 1: SIMULADOR (MOBILE STACK / FULL-WIDTH PC WORKSPACE)      -->
+            <!-- =================================================================== -->
+            <div id="tab-simulador" class="sim-stack" role="tabpanel" aria-labelledby="btn-tab-simulador">
+
+                <!-- 1. MARCADOR EN VIVO + BARRA PROTAGONISTA + PRESETS -->
+                <section id="main-scoreboard" class="panel" aria-label="Marcador en vivo">
+                    <div class="scoreboard-grid">
+                        <div class="club-half club-half-boca">
+                            <span class="club-code">CABJ</span>
+                            <h2 class="club-name">Boca Juniors</h2>
+                            <div class="club-score-row">
+                                <span id="score-boca" class="club-score">0</span>
+                                <span class="club-pts-unit">pts</span>
+                            </div>
+                            <div class="club-titles">
+                                Títulos: <strong id="titles-boca">77</strong>
                             </div>
                         </div>
 
-                        <div class="hidden md:grid md:grid-cols-12 gap-2 px-2 text-[11px] font-mono uppercase text-slate-400">
-                            <div class="col-span-4">Competencia</div>
-                            <div class="col-span-3">Peso (w<sub>i</sub>)</div>
-                            <div class="col-span-5 grid grid-cols-2 text-center">
-                                <span class="text-bocaGold">CABJ (v / pts)</span>
-                                <span class="text-riverRed">CARP (v / pts)</span>
+                        <div class="verdict-center" aria-live="polite" aria-atomic="true">
+                            <span class="verdict-kicker-label">Veredicto del modelo</span>
+                            <div class="verdict-badges-row">
+                                <div id="winner-badge" class="winner-badge is-boca">Calculando...</div>
+                                <span id="forced-verdict-stamp" class="forced-verdict-stamp hidden">MODELO FORZADO</span>
                             </div>
+                            <div id="delta-value" class="delta-text">&Delta; = 0 pts</div>
                         </div>
 
-                        <div id="block-a-container" class="divide-y divide-slate-800/70"></div>
-
-                        <!-- Subtotal Títulos Oficiales -->
-                        <div class="mt-2 p-3 rounded-xl bg-slate-950 border border-slate-700/80 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-mono">
-                            <span class="font-bold text-slate-200">Subtotal Títulos Oficiales:</span>
-                            <div class="flex items-center gap-4">
-                                <span class="text-bocaGold font-bold">CABJ: <span id="subtotal-titles-boca" class="text-white text-base">77</span></span>
-                                <span class="text-slate-600">|</span>
-                                <span class="text-riverRed font-bold">CARP: <span id="subtotal-titles-river" class="text-white text-base">73</span></span>
+                        <div class="club-half club-half-river">
+                            <span class="club-code">CARP</span>
+                            <h2 class="club-name">River Plate</h2>
+                            <div class="club-score-row">
+                                <span id="score-river" class="club-score">0</span>
+                                <span class="club-pts-unit">pts</span>
+                            </div>
+                            <div class="club-titles">
+                                Títulos: <strong id="titles-river">73</strong>
                             </div>
                         </div>
                     </div>
 
-                    <!-- BLOQUE B: MÉTRICAS ESTRUCTURALES Y PENALIZACIONES -->
-                    <div class="space-y-3 pt-2">
-                        <div class="border-b border-slate-800 pb-2">
-                            <h3 class="text-base font-bold text-white">Bloque B — Métricas Estructurales y Penalizaciones</h3>
-                            <p class="text-xs text-slate-400">No suman al conteo de títulos, pero impactan directamente en el puntaje.</p>
+                    <!-- Barra de proporción grande y clara -->
+                    <div class="ratio-band">
+                        <div class="ratio-labels">
+                            <span class="ratio-label-boca">CABJ <span id="pct-boca">50%</span></span>
+                            <span class="ratio-label-mid">Proporción relativa de puntaje</span>
+                            <span class="ratio-label-river"><span id="pct-river">50%</span> CARP</span>
+                        </div>
+                        <div class="ratio-track" aria-hidden="true">
+                            <div id="bar-boca" class="ratio-fill-boca"></div>
+                            <div class="ratio-midline"></div>
+                        </div>
+                    </div>
+
+                    <!-- Presets en línea -->
+                    <div class="presets-strip" aria-label="Escenarios predefinidos">
+                        <div class="presets-buttons">
+                            <button type="button" data-preset="A" class="preset-btn is-active" aria-pressed="true">
+                                A · Jerárquico
+                            </button>
+                            <button type="button" data-preset="B" class="preset-btn" aria-pressed="false">
+                                B · Localista
+                            </button>
+                            <button type="button" data-preset="C" class="preset-btn" aria-pressed="false">
+                                C · Modo Madrid
+                            </button>
                         </div>
 
-                        <div id="block-b-container" class="divide-y divide-slate-800/70"></div>
+                        <div class="presets-actions">
+                            <span id="custom-state-tag" class="custom-state-tag hidden">Personalizado</span>
+                            <button type="button" id="btn-reset-base" class="btn-reset" disabled>
+                                Restablecer (77 vs 73)
+                            </button>
+                        </div>
                     </div>
                 </section>
 
-                <!-- COLUMNA DERECHA: AUDITORÍA + BRECHA + DESGLOSE 10 CATEGORÍAS -->
-                <div class="lg:col-span-5 space-y-6">
+                <!-- 2. WORKSPACE PRINCIPAL (PC: 7fr SLIDERS | 5fr ANALÍTICA) -->
+                <div class="sim-workspace">
 
-                    <!-- 4. SEMÁFORO DE AUDITORÍA LÓGICA -->
-                    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-base font-bold text-white">Semáforo de Auditoría Lógica</h3>
-                            <span id="audit-count" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">0 alertas</span>
+                    <!-- COLUMNA IZQUIERDA: PESOS DEL MODELO -->
+                    <section class="panel" aria-labelledby="weights-heading">
+                        <div class="panel-pad section-head" style="margin-bottom: 0;">
+                            <h2 id="weights-heading" class="section-title">Pesos del modelo</h2>
+                            <button type="button" id="btn-toggle-counts" class="btn-toggle-counts" aria-pressed="false">
+                                Editar conteos (77 vs 73)
+                            </button>
                         </div>
-                        <div id="audit-status-box" class="p-3.5 rounded-xl border flex items-center gap-3">
-                            <div id="audit-light" class="w-4 h-4 rounded-full shrink-0"></div>
-                            <div>
-                                <div id="audit-title" class="text-sm font-bold">Modelo Consistente</div>
-                                <div id="audit-subtitle" class="text-xs opacity-85">Sin sesgos detectados.</div>
+
+                        <div class="block-heading-row">
+                            <h3 class="subsection-title">Bloque A — Títulos Oficiales</h3>
+                            <span class="block-meta">Suman al conteo</span>
+                        </div>
+
+                        <div id="block-a-container" class="var-list"></div>
+
+                        <div class="subtotal-bar">
+                            <span>Subtotal Títulos Oficiales</span>
+                            <span class="subtotal-values">
+                                <span class="brand-cabj">CABJ: <span id="subtotal-titles-boca">77</span></span>
+                                <span>·</span>
+                                <span class="brand-carp">CARP: <span id="subtotal-titles-river">73</span></span>
+                            </span>
+                        </div>
+
+                        <div class="block-heading-row">
+                            <h3 class="subsection-title">Bloque B — Métricas y Penalizaciones</h3>
+                            <span class="block-meta">Solo puntaje</span>
+                        </div>
+
+                        <div id="block-b-container" class="var-list"></div>
+                    </section>
+
+                    <!-- COLUMNA DERECHA: AUDITORÍA + BRECHA + DESGLOSE -->
+                    <div class="analytics-col">
+
+                        <section id="audit-panel" class="panel" aria-labelledby="audit-heading" aria-live="polite" aria-atomic="true">
+                            <div class="panel-pad section-head" style="margin-bottom: 0;">
+                                <h2 id="audit-heading" class="section-title">Auditoría lógica</h2>
+                                <span id="audit-count" class="audit-badge">0 alertas</span>
                             </div>
-                        </div>
-                        <ul id="audit-alerts-list" class="space-y-2 text-xs"></ul>
-                    </section>
 
-                    <!-- 5. CALCULADORA AUTOMÁTICA DE BRECHA -->
-                    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                        <div>
-                            <h3 class="text-base font-bold text-white">Calculadora Automática de Brecha (&Delta;)</h3>
-                            <p id="gap-intro" class="text-xs text-slate-400 mt-1"></p>
-                        </div>
-                        <div id="gap-cards-container" class="grid grid-cols-2 gap-3"></div>
-                    </section>
+                            <div id="audit-status-box" class="audit-banner is-ok">
+                                <div id="audit-light" class="audit-dot" aria-hidden="true"></div>
+                                <div>
+                                    <div id="audit-title" class="audit-title">Modelo Consistente</div>
+                                    <div id="audit-subtitle" class="audit-subtitle">Los pesos respetan la jerarquía axiomática.</div>
+                                </div>
+                            </div>
 
-                    <!-- 6. GRÁFICO DE DESGLOSE EN HTML/CSS PURO (10 CATEGORÍAS) -->
-                    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                        <div>
-                            <h3 class="text-base font-bold text-white">Desglose de Puntos (10 Categorías)</h3>
-                            <p class="text-xs text-slate-400 mt-0.5">Aporte exacto positivo o negativo de cada variable.</p>
-                        </div>
-                        <div id="breakdown-chart" class="space-y-3"></div>
-                    </section>
+                            <ul id="audit-alerts-list" class="audit-alerts-list"></ul>
+                        </section>
 
+                        <section class="panel" aria-labelledby="gap-heading">
+                            <div class="panel-pad">
+                                <div class="section-head">
+                                    <h2 id="gap-heading" class="section-title">Calculadora de brecha (&Delta;)</h2>
+                                </div>
+                                <p id="gap-intro" class="guide-line"></p>
+                            </div>
+                            <div id="gap-cards-container" class="gap-grid"></div>
+                        </section>
+
+                        <section class="panel panel-pad" aria-labelledby="breakdown-heading">
+                            <div class="section-head">
+                                <h2 id="breakdown-heading" class="section-title">Desglose (10 variables)</h2>
+                            </div>
+                            <div id="breakdown-chart" class="breakdown-list"></div>
+                        </section>
+
+                    </div>
                 </div>
+
+                <!-- 3. NOTA METODOLÓGICA DESPLEGABLE AL FINAL -->
+                <details id="method-note" class="method-details">
+                    <summary class="method-summary">
+                        <span>Nota metodológica · Teorema de Debreu</span>
+                        <span class="method-chevron" aria-hidden="true">▼</span>
+                    </summary>
+                    <div class="method-body">
+                        <p>
+                            Por el <em>Teorema de Debreu</em>, el orden lexicográfico estricto del modelo teórico (Teorema 4) no admite representación mediante una función de utilidad real continua. Este simulador opera como una <strong>relajación arquimediana</strong> (<span id="debreu-formula">$S(x) = \sum w_i v_i(x)$</span>) destinada exclusivamente al análisis de sensibilidad.
+                        </p>
+                    </div>
+                </details>
+
             </div>
-        </div> <!-- Fin PESTAÑA 1 -->
 
-        <!-- =================================================================== -->
-        <!-- PESTAÑA 2: PAPER ACADÉMICO INTERACTIVO                              -->
-        <!-- =================================================================== -->
-        <div id="tab-paper" class="hidden space-y-5">
+            <!-- =================================================================== -->
+            <!-- PESTAÑA 2: PAPER ACADÉMICO INTERACTIVO (DARK ONLY)                  -->
+            <!-- =================================================================== -->
+            <div id="tab-paper" class="paper-stack hidden" role="tabpanel" aria-labelledby="btn-tab-paper">
 
-            <!-- Controles internos del Paper (no se imprimen) -->
-            <div class="no-print max-w-5xl mx-auto flex flex-wrap items-center justify-end gap-3 bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btn-toggle-all-proofs" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-semibold text-sky-300 transition">
-                        Expandir todas las demostraciones
+                <div class="paper-controls no-print">
+                    <button type="button" id="btn-toggle-all-proofs" class="paper-ctrl-btn" aria-pressed="false">
+                        Expandir demostraciones
                     </button>
-                    <button type="button" id="btn-toggle-paper-mode" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-semibold text-amber-300 transition">
-                        Modo Lectura: Claro (Cambiar a Oscuro)
-                    </button>
+
+                    <nav class="paper-toc" aria-label="Secciones del paper">
+                        <a href="#sec-axiomas">1. Axiomas</a>
+                        <a href="#sec-teoremas">2. Teoremas</a>
+                        <a href="#sec-complementarios">3. Complementarios</a>
+                        <a href="#sec-refutaciones">4. Refutaciones</a>
+                        <a href="#sec-resultados">5. Resultados</a>
+                    </nav>
                 </div>
+
+                <article id="paper-sheet" class="paper-sheet"></article>
             </div>
 
-            <!-- Hoja del Paper Académico (Modo Claro por defecto) -->
-            <article id="paper-sheet" class="paper-sheet max-w-5xl mx-auto rounded-2xl p-6 sm:p-10 lg:p-12 shadow-2xl font-serif leading-relaxed space-y-10 transition-colors duration-200"></article>
-        </div> <!-- Fin PESTAÑA 2 -->
+        </main>
 
-    </main>
+        <footer class="site-footer no-print">
+            Lógica Futbolera · Formalización Axiomática (CABJ vs. CARP) · Simulador &amp; Paper Interactivo
+        </footer>
 
-    <footer class="text-center text-xs text-slate-500 py-6 border-t border-slate-800/60 no-print">
-        Modelo Axiomático de Grandeza • Simulador &amp; Paper Interactivo • CABJ vs CARP
-    </footer>
+    </div>
 
     <script src="js/paper-content.js"></script>
     <script src="js/data.js"></script>
