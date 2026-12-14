@@ -22,3 +22,7 @@ Open `index.html` directly in your browser (`file://`), or serve the directory l
 ```bash
 python -m http.server
 ```
+
+## Deploying
+
+The site is served behind Cloudflare, which caches JS/CSS for hours. Bump the `?v=` query string on the asset tags in `index.html` on every deploy that changes `css/` or `js/`.
