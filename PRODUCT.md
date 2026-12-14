@@ -31,7 +31,7 @@ Used during fast-paced mobile and desktop football debates (WhatsApp, X) to comp
   - Interactive KaTeX academic paper (`Paper Académico`) with expandable proofs/refutations, reading theme toggle (light/dark), and Print / Save PDF export (`@media print`).
 - **Hard constraints:**
   - 100% static web app for GitHub Pages (`index.html`, `css/`, `js/`, `.nojekyll`), with no build step and no backend.
-  - Preserve base data (`77` vs. `73`), all 10 variables (`BASE_VARIABLES`), all 3 presets (`PRESETS`), and the KaTeX academic paper content.
+  - Preserve base data (`77` vs. `73`), all 11 variables (`BASE_VARIABLES`), all 3 presets (`PRESETS`), and the KaTeX academic paper content.
   - Preserve Print / Save PDF export of the academic paper.
   - Mobile-first priority for fast sharing and debating from smartphones (WhatsApp / X).
   - Argentine Spanish (`es-AR`) across all UI copy and academic paper content.
