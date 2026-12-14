@@ -13,6 +13,7 @@ function loadSavedState() {
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (!parsed || !Array.isArray(parsed.vars)) return;
+        const restoreCounts = parsed.version === 2;
 
         state.forEach(v => {
             const saved = parsed.vars.find(item => item.id === v.id);
@@ -20,10 +21,10 @@ function loadSavedState() {
             if (typeof saved.weight === 'number' && !Number.isNaN(saved.weight)) {
                 v.weight = Math.min(v.max, Math.max(v.min, saved.weight));
             }
-            if (typeof saved.boca === 'number' && !Number.isNaN(saved.boca)) {
+            if (restoreCounts && typeof saved.boca === 'number' && !Number.isNaN(saved.boca)) {
                 v.boca = Math.max(0, saved.boca);
             }
-            if (typeof saved.river === 'number' && !Number.isNaN(saved.river)) {
+            if (restoreCounts && typeof saved.river === 'number' && !Number.isNaN(saved.river)) {
                 v.river = Math.max(0, saved.river);
             }
         });
@@ -36,6 +37,7 @@ function loadSavedState() {
 function saveState() {
     try {
         const payload = {
+            version: 2,
             vars: state.map(v => ({ id: v.id, weight: v.weight, boca: v.boca, river: v.river }))
         };
         localStorage.setItem(STORAGE_KEY_SIM, JSON.stringify(payload));

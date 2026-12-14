@@ -12,14 +12,15 @@ const BASE_VARIABLES = [
     { id: 'ligaAmateur', name: 'Ligas Amateurs', isTitle: true, boca: 6, river: 1, min: 0, max: 15, step: 0.5, weight: 3 },
     { id: 'copaNac', name: 'Copas Nacionales', isTitle: true, boca: 18, river: 16, min: 0, max: 10, step: 0.5, weight: 1.5 },
     // Bloque B — Métricas Estructurales y Penalizaciones
-    { id: 'historial', name: 'Ventaja Historial (partidos)', isTitle: false, boca: 7, river: 0, min: 0, max: 10, step: 0.5, weight: 2 },
-    { id: 'manoAMano', name: 'Mano a Mano (cruces)', isTitle: false, boca: 0, river: 6, min: 0, max: 15, step: 0.5, weight: 3 },
+    // Head-to-head: absolute per-club counts (official record 267 PJ: 95 W CABJ / 88 W CARP / 84 D; knockout series 8 CABJ / 13 CARP)
+    { id: 'historial', name: 'Historial (victorias)', isTitle: false, boca: 95, river: 88, min: 0, max: 10, step: 0.5, weight: 1 },
+    { id: 'manoAMano', name: 'Mano a Mano (series ganadas)', isTitle: false, boca: 8, river: 13, min: 0, max: 15, step: 0.5, weight: 2.5 },
     { id: 'descenso', name: 'Descensos (penalización)', isTitle: false, boca: 0, river: 1, min: -100, max: 0, step: 5, weight: -50, isNegative: true },
     { id: 'bonus2018', name: 'Bonus Final 2018 (Outlier)', isTitle: false, boca: 0, river: 1, min: 0, max: 100, step: 5, weight: 0 }
 ];
 
 const PRESETS = {
-    A: { intercontinental: 25, libertadores: 15, otrasInt: 5, ligaProf: 3, ligaAmateur: 3, copaNac: 1.5, historial: 2, manoAMano: 3, descenso: -50, bonus2018: 0 },
+    A: { intercontinental: 25, libertadores: 15, otrasInt: 5, ligaProf: 3, ligaAmateur: 3, copaNac: 1.5, historial: 1, manoAMano: 2.5, descenso: -50, bonus2018: 0 },
     B: { intercontinental: 10, libertadores: 10, otrasInt: 3, ligaProf: 6, ligaAmateur: 0, copaNac: 1.5, historial: 1, manoAMano: 4, descenso: -10, bonus2018: 0 },
     C: { intercontinental: 10, libertadores: 10, otrasInt: 3, ligaProf: 5, ligaAmateur: 0, copaNac: 1, historial: 0, manoAMano: 10, descenso: 0, bonus2018: 50 }
 };
